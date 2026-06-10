@@ -6,7 +6,7 @@ import {
   ShieldCheck, Clock, BadgeCheck, Tag, Star, MapPin, Mail, ArrowRight, Check,
 } from "lucide-react";
 import heroImg from "@/assets/hero.jpg";
-import pipe3d from "@/assets/pipe-3d.png";
+
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -229,8 +229,107 @@ function Services() {
               transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
               className="absolute inset-0 grid place-items-center"
             >
-              <div className="size-72 spin-slow">
-                <img src={pipe3d} alt="" width={512} height={512} className="size-full object-contain drop-shadow-[0_30px_30px_rgba(91,156,246,0.35)]" loading="lazy" />
+              <div className="size-72 drop-shadow-[0_30px_30px_rgba(91,156,246,0.35)]">
+                <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" className="size-full">
+                  {/* Glow defs */}
+                  <defs>
+                    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stopColor="#5b9cf6" stopOpacity="0.25" />
+                      <stop offset="100%" stopColor="#5b9cf6" stopOpacity="0" />
+                    </radialGradient>
+                    <linearGradient id="pipeBody" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stopColor="#cce3ff" />
+                      <stop offset="30%" stopColor="#f0f7ff" />
+                      <stop offset="55%" stopColor="#ddeeff" />
+                      <stop offset="100%" stopColor="#9ec9ff" />
+                    </linearGradient>
+                    <linearGradient id="pipeBodyV" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#cce3ff" />
+                      <stop offset="30%" stopColor="#f0f7ff" />
+                      <stop offset="65%" stopColor="#ddeeff" />
+                      <stop offset="100%" stopColor="#9ec9ff" />
+                    </linearGradient>
+                    <linearGradient id="elbow" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stopColor="#ddeeff" />
+                      <stop offset="100%" stopColor="#9ec9ff" />
+                    </linearGradient>
+                    <linearGradient id="cap" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stopColor="#b8d8ff" />
+                      <stop offset="50%" stopColor="#e8f4ff" />
+                      <stop offset="100%" stopColor="#b8d8ff" />
+                    </linearGradient>
+                    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#5b9cf6" stopOpacity="0.7" />
+                      <stop offset="100%" stopColor="#3b82f6" stopOpacity="0.9" />
+                    </linearGradient>
+                    <filter id="innerShadow" x="-20%" y="-20%" width="140%" height="140%">
+                      <feGaussianBlur in="SourceAlpha" stdDeviation="2" result="blur" />
+                      <feOffset dx="1" dy="2" />
+                      <feComposite in2="SourceGraphic" operator="arithmetic" k2="-1" k3="1" result="shadowDiff" />
+                    </filter>
+                  </defs>
+
+                  {/* Background glow */}
+                  <circle cx="100" cy="100" r="90" fill="url(#glow)" />
+
+                  {/* ── Horizontal pipe (left-to-elbow) ── */}
+                  {/* Pipe barrel */}
+                  <rect x="20" y="82" width="100" height="36" rx="4" fill="url(#pipeBody)" />
+                  {/* Top highlight streak */}
+                  <rect x="24" y="85" width="92" height="5" rx="2.5" fill="white" fillOpacity="0.55" />
+                  {/* Inner shadow bottom */}
+                  <rect x="24" y="110" width="92" height="4" rx="2" fill="#7ab4ff" fillOpacity="0.4" />
+                  {/* Water inside */}
+                  <rect x="24" y="95" width="90" height="16" rx="1" fill="url(#water)" fillOpacity="0.35" />
+
+                  {/* Left end cap */}
+                  <rect x="14" y="79" width="12" height="42" rx="3" fill="url(#cap)" />
+                  <rect x="16" y="81" width="8" height="5" rx="2" fill="white" fillOpacity="0.5" />
+
+                  {/* Collar rings on horizontal pipe */}
+                  <rect x="52" y="81" width="7" height="38" rx="2" fill="#b8d8ff" />
+                  <rect x="53" y="83" width="5" height="4" rx="1.5" fill="white" fillOpacity="0.4" />
+                  <rect x="88" y="81" width="7" height="38" rx="2" fill="#b8d8ff" />
+                  <rect x="89" y="83" width="5" height="4" rx="1.5" fill="white" fillOpacity="0.4" />
+
+                  {/* ── Elbow joint ── */}
+                  <rect x="110" y="82" width="36" height="36" rx="18" fill="url(#elbow)" />
+                  <circle cx="128" cy="100" r="18" fill="url(#elbow)" />
+                  {/* Elbow highlight */}
+                  <circle cx="122" cy="94" r="7" fill="white" fillOpacity="0.3" />
+                  {/* Elbow inner cutout to show it's hollow */}
+                  <circle cx="128" cy="100" r="10" fill="#d0e8ff" />
+                  <circle cx="124" cy="96" r="4" fill="white" fillOpacity="0.35" />
+
+                  {/* ── Vertical pipe (elbow-to-bottom) ── */}
+                  <rect x="110" y="100" width="36" height="70" rx="4" fill="url(#pipeBodyV)" />
+                  {/* Left highlight streak */}
+                  <rect x="113" y="104" width="5" height="62" rx="2.5" fill="white" fillOpacity="0.55" />
+                  {/* Right shadow */}
+                  <rect x="137" y="104" width="4" height="62" rx="2" fill="#7ab4ff" fillOpacity="0.4" />
+                  {/* Water inside vertical */}
+                  <rect x="122" y="104" width="12" height="60" rx="1" fill="url(#water)" fillOpacity="0.35" />
+
+                  {/* Collar ring on vertical */}
+                  <rect x="109" y="135" width="38" height="7" rx="2" fill="#b8d8ff" />
+                  <rect x="111" y="136" width="5" height="4" rx="1.5" fill="white" fillOpacity="0.4" />
+
+                  {/* Bottom end cap */}
+                  <rect x="107" y="163" width="42" height="12" rx="3" fill="url(#cap)" />
+                  <rect x="109" y="165" width="12" height="5" rx="2" fill="white" fillOpacity="0.5" />
+
+                  {/* ── Decorative bolt dots ── */}
+                  {[86, 102, 118].map((y, i) => (
+                    <circle key={i} cx="105" cy={y} r="2.5" fill="#93c5fd" stroke="white" strokeWidth="0.8" />
+                  ))}
+                  {[88, 106, 124].map((x, i) => (
+                    <circle key={i} cx={x} cy="120" r="2.5" fill="#93c5fd" stroke="white" strokeWidth="0.8" />
+                  ))}
+
+                  {/* ── Drip at bottom ── */}
+                  <ellipse cx="128" cy="177" rx="4" ry="5.5" fill="#5b9cf6" fillOpacity="0.75" />
+                  <ellipse cx="126.5" cy="175" rx="1.5" ry="2" fill="white" fillOpacity="0.5" />
+                </svg>
               </div>
               <div className="absolute -z-10 size-80 rounded-full bg-brand/15 blur-3xl" />
             </motion.div>
