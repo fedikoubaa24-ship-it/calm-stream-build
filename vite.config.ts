@@ -12,4 +12,9 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  nitro: {
+    // Target Netlify's serverless runtime.
+    // Switch to "vercel" if deploying to Vercel instead.
+    preset: "netlify",
+  },
 });
